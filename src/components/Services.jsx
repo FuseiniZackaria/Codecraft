@@ -19,22 +19,28 @@ export default function Services() {
         </div>
 
         <div>
-          <ul className="divide-y divide-line border-y border-line">
-            {SERVICES.map((s) => (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {SERVICES.map((s, i) => (
               <li key={s.slug}>
                 <Link
                   to={`/services/${s.slug}`}
-                  className="group py-5 -mx-3 px-3 rounded-md grid grid-cols-[1fr_auto] items-center gap-4 hover:bg-white transition-colors"
+                  className="group h-full flex flex-col bg-white border border-line rounded-lg p-5 hover:border-navy/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange transition-colors"
                 >
-                  <div>
-                    <h3 className="font-semibold text-navy text-lg group-hover:text-brand-orange-dark transition-colors">
-                      {s.name}
-                    </h3>
-                    <p className="text-ink/70 leading-relaxed mt-0.5">{s.summary}</p>
-                  </div>
-                  <span className="text-sm font-semibold text-navy whitespace-nowrap flex items-center gap-1">
-                    <span className="hidden sm:inline">Details</span>
-                    <span aria-hidden="true" className="text-brand-orange-dark text-lg leading-none">→</span>
+                  <span className="text-xs font-semibold text-muted tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-semibold text-navy text-lg mt-2 group-hover:text-brand-orange-dark transition-colors">
+                    {s.name}
+                  </h3>
+                  <p className="text-ink/70 leading-relaxed mt-1 mb-5">{s.summary}</p>
+                  <span className="mt-auto pt-4 border-t border-line text-sm font-semibold text-navy flex items-center justify-between">
+                    See details
+                    <span
+                      aria-hidden="true"
+                      className="text-brand-orange-dark text-lg leading-none transition-transform group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
                   </span>
                 </Link>
               </li>

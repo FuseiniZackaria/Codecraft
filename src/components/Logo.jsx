@@ -1,4 +1,4 @@
-// CodeCraft GH logo: the "C" mark (public/logo-mark.png) plus the name.
+// CodeCraft GH logo: the circular-arrow </> mark (public/logo-mark.png) plus the name.
 // `onDark` switches the name to white for navy backgrounds.
 export default function Logo({ onDark = false, size = "md", className = "" }) {
   const mark = size === "lg" ? "w-11 h-11" : size === "sm" ? "w-7 h-7" : "w-9 h-9";
@@ -7,7 +7,7 @@ export default function Logo({ onDark = false, size = "md", className = "" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <img
-        src="/logo-mark.png"
+        src="/logo-mark.png?v=2"
         alt=""
         width="128"
         height="128"

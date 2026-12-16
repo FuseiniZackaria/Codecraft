@@ -5,16 +5,25 @@ import { supabase } from "../lib/supabase";
 // don't show doubled quotes.
 const clean = (msg = "") => msg.trim().replace(/^["“”']+|["“”']+$/g, "").trim();
 
+// Names are sometimes typed in lower case ("gabriel boye"); show them with
+// each word capitalised and stray spaces removed.
+const formatName = (name = "") =>
+  name
+    .trim()
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
 function Attribution({ t }) {
   return (
     <p className="text-[15px]">
-      <span className="font-semibold text-navy">{t.name}</span>
-      {t.role && <span className="text-muted">, {t.role}</span>}
+      <span className="font-semibold text-navy">{formatName(t.name)}</span>
+      {t.role?.trim() && <span className="text-muted">, {t.role.trim()}</span>}
     </p>
   );
 }
 
-export default function Testimonials() {
+export default function Testimonials({ onLoaded }) {
   const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -30,6 +39,11 @@ export default function Testimonials() {
     }
     fetchTestimonials();
   }, []);
+
+  // Tell the page this section has rendered (used to scroll to /#testimonials).
+  useEffect(() => {
+    if (!loading) onLoaded?.("testimonials");
+  }, [loading, onLoaded]);
 
   if (loading) return null;
   if (testimonials.length === 0) return null;

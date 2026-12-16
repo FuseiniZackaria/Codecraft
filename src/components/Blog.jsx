@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { BLOG_HIDDEN_FROM_HOME } from "../data/constants";
 
 const formatDate = (d) =>
   new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-export default function Blog() {
+export default function Blog({ onLoaded }) {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -16,11 +17,16 @@ export default function Blog() {
         .select("*")
         .eq("published", true)
         .order("created_at", { ascending: false });
-      setPosts(data || []);
+      setPosts((data || []).filter((p) => !BLOG_HIDDEN_FROM_HOME.includes(p.id)));
       setLoading(false);
     }
     fetchPosts();
   }, []);
+
+  // Tell the page this section has rendered (used to scroll to /#blog).
+  useEffect(() => {
+    if (!loading) onLoaded?.("blog");
+  }, [loading, onLoaded]);
 
   if (loading) return null;
   if (posts.length === 0) return null;

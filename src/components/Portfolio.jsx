@@ -37,7 +37,7 @@ function LiveLink({ url }) {
   );
 }
 
-export default function Portfolio() {
+export default function Portfolio({ onLoaded }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -53,6 +53,11 @@ export default function Portfolio() {
     fetchItems();
   }, []);
 
+  // Tell the page this section has rendered (used to scroll to /#portfolio).
+  useEffect(() => {
+    if (!loading) onLoaded?.("portfolio");
+  }, [loading, onLoaded]);
+
   if (loading) return null;
   if (items.length === 0) return null;
 
@@ -67,7 +72,7 @@ export default function Portfolio() {
             Recent work
           </h2>
           <p className="text-ink/75 leading-relaxed">
-            Websites we have built for real businesses.
+            AI systems and websites we have built.
           </p>
         </div>
 

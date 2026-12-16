@@ -18,6 +18,14 @@ export function PhoneIcon({ className = "w-5 h-5" }) {
   );
 }
 
+export function MailIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M3 5a2 2 0 00-2 2v10a2 2 0 002 2h18a2 2 0 002-2V7a2 2 0 00-2-2H3zm.4 2h17.2L12 12.73 3.4 7zM3 8.87l8.45 5.63a1 1 0 001.1 0L21 8.87V17H3V8.87z" />
+    </svg>
+  );
+}
+
 export function FacebookIcon({ className = "w-4 h-4" }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">

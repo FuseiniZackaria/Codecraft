@@ -14,7 +14,7 @@ function NotFound() {
       <main className="pt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-24 text-center">
           <h1 className="text-2xl font-bold text-navy mb-2">Service not found</h1>
-          <p className="text-muted mb-6">That page doesn't exist. Here is everything we build.</p>
+          <p className="text-muted mb-6">That page doesn't exist. Here is everything we do.</p>
           <a
             href="/#services"
             className="bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold px-5 py-2.5 rounded-md transition-colors"
@@ -36,7 +36,7 @@ export default function ServicePage() {
     window.scrollTo({ top: 0 });
     if (service) document.title = `${service.name} | CodeCraft GH`;
     return () => {
-      document.title = "CodeCraft GH | Websites for businesses in Ghana";
+      document.title = "CodeCraft GH | AI automation, software and websites in Accra";
     };
   }, [service]);
 
@@ -65,6 +65,16 @@ export default function ServicePage() {
                 {service.name}
               </h1>
               <p className="text-ink/80 text-lg leading-relaxed mb-8">{service.desc}</p>
+              {service.prices?.length > 0 && (
+                <dl className="mb-8 border-y border-line divide-y divide-line">
+                  {service.prices.map(({ label, price }) => (
+                    <div key={label} className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6">
+                      <dt className="text-ink/85">{label}</dt>
+                      <dd className="font-display font-bold text-navy">{price}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#contact"
@@ -135,7 +145,7 @@ export default function ServicePage() {
         <div className="border-t border-line">
           <Contact
             key={service.slug}
-            defaultService={service.name}
+            defaultService={service.quoteOption ?? ""}
             heading={`Get a quote for ${service.name.toLowerCase()}`}
           />
         </div>

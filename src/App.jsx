@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -7,6 +8,7 @@ import Process from "./components/Process";
 import Testimonials from "./components/Testimonials";
 import Blog from "./components/Blog";
 import CTABanner from "./components/CTABanner";
+import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import AdminApp from "./admin/AdminApp";
@@ -30,17 +32,63 @@ const WhatsAppButton = () => (
   </a>
 );
 
+// Sections that load their content from Supabase after the page opens.
+const ASYNC_SECTIONS = ["portfolio", "testimonials", "blog"];
+
+// When the page is opened with a hash (e.g. /#portfolio), the browser jumps
+// before the sections above it have loaded, so the target ends up in the
+// wrong place. Scroll again once every async section has finished loading
+// (or after a few seconds, if one is slow).
+function useScrollToHashWhenLoaded() {
+  const [loaded, setLoaded] = useState(() => new Set());
+  const done = useRef(false);
+
+  const markLoaded = useCallback((name) => {
+    setLoaded((prev) => (prev.has(name) ? prev : new Set(prev).add(name)));
+  }, []);
+
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id || done.current) return;
+
+    const scroll = () => {
+      if (done.current) return;
+      done.current = true;
+      // Jump straight there; a smooth scroll on page load feels slow.
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    };
+
+    if (ASYNC_SECTIONS.every((s) => loaded.has(s))) {
+      // Web fonts change text heights when they arrive, so wait for them too,
+      // then a frame so the newly loaded sections are laid out.
+      let frame;
+      const fontsReady = document.fonts?.ready ?? Promise.resolve();
+      fontsReady.then(() => {
+        frame = requestAnimationFrame(scroll);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+    const timer = setTimeout(scroll, 4000);
+    return () => clearTimeout(timer);
+  }, [loaded]);
+
+  return markLoaded;
+}
+
 function MainSite() {
+  const markLoaded = useScrollToHashWhenLoaded();
+
   return (
     <div className="font-sans text-ink bg-white">
       <Navbar />
       <main className="pt-16">
         <Hero />
         <Services />
-        <Portfolio />
+        <Portfolio onLoaded={markLoaded} />
         <Process />
-        <Testimonials />
-        <Blog />
+        <Testimonials onLoaded={markLoaded} />
+        <Blog onLoaded={markLoaded} />
+        <About />
         <CTABanner />
         <Contact />
       </main>

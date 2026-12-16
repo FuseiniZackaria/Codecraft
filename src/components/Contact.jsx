@@ -1,6 +1,9 @@
-import { useState } from "react";
-import { SERVICES, CONTACT_METHODS } from "../data/constants";
-import { WhatsAppIcon, PhoneIcon } from "./Icons";
+import { useState, useEffect } from "react";
+import { QUOTE_OPTIONS, CONTACT_METHODS } from "../data/constants";
+import { QUOTE_EVENT } from "../lib/quote";
+import { WhatsAppIcon, PhoneIcon, MailIcon } from "./Icons";
+
+const ICONS = { whatsapp: WhatsAppIcon, phone: PhoneIcon, email: MailIcon };
 
 const emptyForm = (service = "") => ({ name: "", phone: "", service, message: "" });
 
@@ -12,6 +15,13 @@ const labelClass = "block text-sm font-medium text-navy mb-1.5";
 export default function Contact({ defaultService = "", heading = "Tell us about your project" }) {
   const [form, setForm] = useState(() => emptyForm(defaultService));
   const [sent, setSent] = useState(false);
+
+  // "Book a demo" and similar buttons elsewhere on the page preselect a service.
+  useEffect(() => {
+    const onQuote = (e) => setForm((prev) => ({ ...prev, service: e.detail?.service || "" }));
+    window.addEventListener(QUOTE_EVENT, onQuote);
+    return () => window.removeEventListener(QUOTE_EVENT, onQuote);
+  }, []);
 
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -38,33 +48,36 @@ export default function Contact({ defaultService = "", heading = "Tell us about 
             {heading}
           </h2>
           <p className="text-ink/75 leading-relaxed mb-8 max-w-md">
-            Message us on WhatsApp, call, or fill in the form. We reply within 24
+            Message us on WhatsApp, call, email, or fill in the form. We reply within 24
             hours with a plan and a clear quote.
           </p>
 
           <ul className="flex flex-col gap-3 max-w-sm">
-            {CONTACT_METHODS.map(({ type, label, value, href }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={type === "whatsapp" ? "_blank" : undefined}
-                  rel={type === "whatsapp" ? "noreferrer" : undefined}
-                  className="flex items-center gap-4 border border-line rounded-md px-4 py-3 hover:border-navy transition-colors"
-                >
-                  <span
-                    className={`w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 ${
-                      type === "whatsapp" ? "bg-[#25d366] text-white" : "bg-navy text-white"
-                    }`}
+            {CONTACT_METHODS.map(({ type, label, value, href }) => {
+              const Icon = ICONS[type];
+              return (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={type === "whatsapp" ? "_blank" : undefined}
+                    rel={type === "whatsapp" ? "noreferrer" : undefined}
+                    className="flex items-center gap-4 border border-line rounded-md px-4 py-3 hover:border-navy transition-colors"
                   >
-                    {type === "whatsapp" ? <WhatsAppIcon /> : <PhoneIcon />}
-                  </span>
-                  <span>
-                    <span className="block text-muted text-sm">{label}</span>
-                    <span className="block font-display text-navy font-bold text-lg">{value}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
+                    <span
+                      className={`w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0 ${
+                        type === "whatsapp" ? "bg-[#25d366] text-white" : "bg-navy text-white"
+                      }`}
+                    >
+                      <Icon />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-muted text-sm">{label}</span>
+                      <span className="block font-display text-navy font-bold text-lg break-words">{value}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -120,8 +133,12 @@ export default function Contact({ defaultService = "", heading = "Tell us about 
                 className={fieldClass}
               >
                 <option value="">Select a service</option>
-                {SERVICES.map((s) => (
-                  <option key={s.name}>{s.name}</option>
+                {QUOTE_OPTIONS.map(({ group, options }) => (
+                  <optgroup key={group} label={group}>
+                    {options.map((o) => (
+                      <option key={o}>{o}</option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </div>
@@ -136,7 +153,7 @@ export default function Contact({ defaultService = "", heading = "Tell us about 
                 onChange={handleChange}
                 rows={4}
                 maxLength={4000}
-                placeholder="A few lines about your business and what the site should do"
+                placeholder="A few lines about your business and what you need"
                 className={`${fieldClass} resize-y`}
               />
             </div>

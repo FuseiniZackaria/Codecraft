@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { STATS } from "../data/constants";
+import { TRUST_POINTS } from "../data/constants";
 import { trackVisit, trackClick } from "../lib/analytics";
 
 // A simple drawing of the kind of site we build: name, what you sell, and a
@@ -59,15 +59,15 @@ export default function Hero() {
     <section className="bg-white px-4 sm:px-6">
       <div className="max-w-6xl mx-auto pt-14 pb-16 lg:pt-20 lg:pb-20 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
         <div>
-          <p className="text-muted text-sm mb-4">Web design studio · Accra, Ghana</p>
+          <p className="text-muted text-sm mb-4">AI automation & software · Accra, Ghana</p>
           <h1 className="text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem] font-bold text-navy tracking-tight mb-6">
-            Websites for businesses in Ghana, built in Accra.
+            Your business, on autopilot.
           </h1>
           <p className="text-ink/80 text-lg leading-relaxed mb-8 max-w-xl">
-            We build websites, online stores and landing pages for business owners
-            who want customers to find them on Google and reach them on WhatsApp.
-            You see the design before we build anything, and you deal with us
-            directly from the first message to launch day.
+            We build AI agents that reply to your customers on WhatsApp, business
+            software that takes work off your hands, and websites that get found
+            on Google. You deal with us directly, from the first message to
+            launch day.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
@@ -82,19 +82,18 @@ export default function Hero() {
               onClick={() => trackClick("hero_services_btn")}
               className="border border-navy/20 hover:border-navy text-navy font-semibold px-6 py-3 rounded-md transition-colors"
             >
-              See what we build
+              See what we do
             </a>
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 sm:grid-cols-4 border-t border-line">
-            {STATS.map((s) => (
-              <div key={s.label} className="pt-4 pr-4">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-navy text-2xl font-bold leading-none mb-1">{s.val}</dd>
-                <dd className="text-muted text-[13px] leading-snug">{s.label}</dd>
-              </div>
+          <ul className="mt-12 grid grid-cols-1 sm:grid-cols-3 border-t border-line">
+            {TRUST_POINTS.map((point) => (
+              <li key={point} className="pt-4 pr-4 flex items-start gap-2.5">
+                <span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 rounded-full bg-brand-orange flex-shrink-0" />
+                <span className="font-display text-navy font-bold leading-snug">{point}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
 
         <LaptopSketch />

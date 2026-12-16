@@ -1,13 +1,14 @@
 import Logo from "./Logo";
-import { NAV_LINKS } from "../data/constants";
+import { NAV_LINKS, SOCIAL_LINKS } from "../data/constants";
 import { FacebookIcon, InstagramIcon, XIcon, LinkedInIcon, TikTokIcon } from "./Icons";
 
+// URLs live in SOCIAL_LINKS in src/data/constants.js.
 const SOCIALS = [
-  { label: "Facebook", href: "https://web.facebook.com/profile.php?id=61572096340850", Icon: FacebookIcon },
-  { label: "Instagram", href: "https://www.instagram.com/justcodecraft/", Icon: InstagramIcon },
-  { label: "X (Twitter)", href: "https://twitter.com/CodeCraft", Icon: XIcon },
-  { label: "LinkedIn", href: "https://linkedin.com/company/CodeCraft", Icon: LinkedInIcon },
-  { label: "TikTok", href: "https://www.tiktok.com/@justCodeCraft", Icon: TikTokIcon },
+  { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
+  { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
+  { label: "X (Twitter)", href: SOCIAL_LINKS.x, Icon: XIcon },
+  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: LinkedInIcon },
+  { label: "TikTok", href: SOCIAL_LINKS.tiktok, Icon: TikTokIcon },
 ];
 
 export default function Footer() {

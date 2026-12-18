@@ -6,6 +6,7 @@ import PortfolioManager from "./PortfolioManager";
 import BlogManager from "./BlogManager";
 import TestimonialsManager from "./TestimonialsManager";
 import ProductsManager from "./ProductsManager";
+import VideosManager from "./VideosManager";
 
 
 const NAV = [
@@ -14,6 +15,7 @@ const NAV = [
   { key: "blog", label: "Blog Posts", icon: "📝" },
   { key: "testimonials", label: "Testimonials", icon: "💬" },
   { key: "products", label: "Products", icon: "🛍" },
+  { key: "videos", label: "Videos", icon: "🎬" },
 ];
 
 export default function AdminLayout() {
@@ -27,6 +29,7 @@ export default function AdminLayout() {
       case "blog": return <BlogManager />;
       case "testimonials": return <TestimonialsManager />;
       case "products": return <ProductsManager />;
+      case "videos": return <VideosManager />;
       default: return <Dashboard setPage={setPage} />;
     }
   };

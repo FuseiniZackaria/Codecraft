@@ -3,8 +3,9 @@ import { Link } from "react-router-dom";
 import { SERVICE_GROUPS, INCLUDES } from "../data/constants";
 import { openQuoteForm } from "../lib/quote";
 import { trackClick } from "../lib/analytics";
+import { useSiteVideo } from "../lib/videos";
 
-const DEMO_VIDEO = "/videos/whatsapp-agent-demo.mp4";
+// The video itself is set in Admin > Videos; see src/lib/videos.js.
 // Placeholder poster. Replace public/videos/whatsapp-agent-poster.svg (or
 // point this at a .jpg) with a frame from the demo video.
 const DEMO_POSTER = "/videos/whatsapp-agent-poster.svg";
@@ -13,14 +14,16 @@ function DemoVideo() {
   // If the video file is missing, keep showing the poster instead of a
   // broken player.
   const [failed, setFailed] = useState(false);
+  const src = useSiteVideo("whatsapp-agent-demo");
 
   return (
     <div className="w-full max-w-[240px] mx-auto sm:mx-0 aspect-[9/16] rounded-lg overflow-hidden bg-navy-dark border border-white/15">
-      {failed ? (
+      {failed || !src ? (
         <img src={DEMO_POSTER} alt="WhatsApp agent demo, video coming soon" className="w-full h-full object-cover" />
       ) : (
         <video
-          src={DEMO_VIDEO}
+          key={src}
+          src={src}
           poster={DEMO_POSTER}
           muted
           controls
